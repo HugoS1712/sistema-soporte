@@ -1,44 +1,32 @@
-<div class="container">
+<div class="login-container">
 
   <div class="card">
 
-    <!-- LOGO -->
-    <div class="logo">
-      <img src="assets/logo.png" alt="Logo">
-    </div>
+    <h2 class="title">Sistema de Soporte</h2>
 
-    <h2>Sistema de Acceso</h2>
-
-    <!-- ================= LOGIN ================= -->
+    <!-- LOGIN -->
     <div class="section">
-
       <h3>Iniciar sesión</h3>
 
-      <input type="text" [(ngModel)]="usuario" placeholder="Usuario">
-
-      <input type="password" [(ngModel)]="password" placeholder="Contraseña">
+      <input [(ngModel)]="usuario" placeholder="Usuario">
+      <input [(ngModel)]="password" type="password" placeholder="Contraseña">
 
       <button (click)="login()">Ingresar</button>
-
     </div>
-
-    <!-- ERROR LOGIN -->
-    <p class="error" *ngIf="error && !success">{{ error }}</p>
 
     <hr>
 
-    <!-- =============== RECUPERACIÓN =============== -->
+    <!-- RECUPERAR CONTRASEÑA -->
     <div class="section">
-
       <h3>Recuperar contraseña</h3>
 
-      <input type="email" [(ngModel)]="emailRecuperacion" placeholder="Correo electrónico">
+      <input [(ngModel)]="emailRecuperacion" type="email" placeholder="Correo electrónico">
 
       <button (click)="recuperar()">Enviar enlace</button>
-
     </div>
 
-    <!-- MENSAJE ÉXITO -->
+    <!-- MENSAJES -->
+    <p class="error" *ngIf="error">{{ error }}</p>
     <p class="success" *ngIf="success">{{ success }}</p>
 
   </div>
